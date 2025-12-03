@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Crear Noticias de Prueba</title>
+    <style>
+        body {
+            font-family: Arial;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background: #5568d3;
+        }
+
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Crear Noticias de Prueba</h1>
+    <p>Haz clic en el botón para crear 5 noticias de ejemplo</p>
+    <button onclick="crearNoticias()">Crear 5 Noticias</button>
+    <div id="resultado"></div>
+
+    <script>
+        const token = 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c3VhcmlvIjp7ImlkIjoyLCJwZXJmaWxfaWQiOjEsIm5vbWJyZSI6IkFkbWluIiwiYXBlbGxpZG8iOiJTaXN0ZW1hcyIsImVtYWlsIjoiYWRtaW5AdGVzdC5jb20ifSwiaWF0IjoxNzYzNTc1MTk1LCJleHAiOjE3NjM2NjE1OTV9.Q8eWHfYRC5Iqmw81e3hIIjMGNOZxBO6vLnfGzRO13cU';
+
+        const noticias = [
+            {
+                titulo: "Descubren nueva especie marina en el Pacífico",
+                descripcion: "Científicos marinos han descubierto una nueva especie de pez en las profundidades del Océano Pacífico. Este hallazgo podría cambiar nuestra comprensión de la vida marina.",
+                imagen: "iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAA3ElEQVR42u3RAQ0AAAjDMO5fNCCDkC5z0HTVrisFCBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgbxqRAAH6OyRRAAAAAElFTkSuQmCC"
+            },
+            {
+                titulo: "Tecnología 5G revoluciona las comunicaciones",
+                descripcion: "La implementación de redes 5G está transformando la manera en que nos comunicamos. Velocidades hasta 100 veces más rápidas que 4G están ahora disponibles en las principales ciudades.",
+                imagen: "iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAA3ElEQVR42u3RMQ0AAAgDILV/0Wq4CQKZ0HTVrisFCBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgbxqRAAH6OyRRAAAAAElFTkSuQmCC"
+            },
+            {
+                titulo: "Campeonato Mundial de Fútbol: Resultados Sorprendentes",
+                descripcion: "En un giro inesperado de eventos, el equipo favorito fue eliminado en cuartos de final. Los aficionados están sorprendidos por el desempeño del equipo revelación del torneo.",
+                imagen: "iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAAzElEQVR42u3RMQ0AAAgDILV/0Wq4CQKZ0HTVrisFCBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAeQMRAAH6OyRRAAAAAElFTkSuQmCC"
+            },
+            {
+                titulo: "Avances en Inteligencia Artificial transforman la medicina",
+                descripcion: "Nuevos algoritmos de IA están ayudando a los médicos a diagnosticar enfermedades con mayor precisión. La tecnología promete revolucionar el cuidado de la salud en los próximos años.",
+                imagen: "iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAA0ElEQVR42u3RMQ0AAAgDILV/0Wq4CQKZ0HTVrisFCBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAeQMRAAH6OyRRAAAAAElFTkSuQmCC"
+            },
+            {
+                titulo: "Crisis climática: Líderes mundiales se reúnen",
+                descripcion: "Representantes de más de 190 países se reunieron para discutir acciones urgentes contra el cambio climático. Se esperan compromisos históricos para reducir las emisiones de carbono.",
+                imagen: "iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAA1ElEQVR42u3RMQ0AAAgDILV/0Wq4CQKZ0HTVrisFCBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIAIEAEiQASIABEgAkSACBABIkAEiAARIAJEgAgQASJABIgAESACRIC8aUQAAfr7JFEAAAAASUVORK5CYII="
+            }
+        ];
+
+        async function crearNoticias() {
+            const resultado = document.getElementById('resultado');
+            resultado.innerHTML = '<p>Creando noticias...</p>';
+
+            let exitosas = 0;
+            let errores = 0;
+
+            for (let i = 0; i < noticias.length; i++) {
+                try {
+                    const noticia = {
+                        ...noticias[i],
+                        categoria_id: 3,
+                        estado_id: 1,
+                        usuario_id: 2,
+                        fecha_publicacion: new Date().toISOString(),
+                        activo: true
+                    };
+
+                    const response = await fetch('http://localhost:3000/api/noticias', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': token
+                        },
+                        body: JSON.stringify(noticia)
+                    });
+
+                    if (response.ok) {
+                        exitosas++;
+                        resultado.innerHTML += `<p class="success">✓ Noticia ${i + 1} creada: ${noticia.titulo}</p>`;
+                    } else {
+                        errores++;
+                        const error = await response.text();
+                        resultado.innerHTML += `<p class="error">✗ Error en noticia ${i + 1}: ${error}</p>`;
+                    }
+                } catch (error) {
+                    errores++;
+                    resultado.innerHTML += `<p class="error">✗ Error en noticia ${i + 1}: ${error.message}</p>`;
+                }
+            }
+
+            resultado.innerHTML += `<hr><p><strong>Resumen: ${exitosas} exitosas, ${errores} errores</strong></p>`;
+            resultado.innerHTML += `<p>Refresca la página de noticias para verlas!</p>`;
+        }
+    </script>
+</body>
+
+</html>

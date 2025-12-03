@@ -1,0 +1,149 @@
+<div class="container">
+  <header class="header">
+    <h1>Portal de Noticias</h1>
+    <div class="header-actions">
+      <button (click)="toggleFormulario()" class="btn-crear">
+        <span class="icon">+</span> Nueva Noticia
+      </button>
+      <button (click)="logout()" class="btn-logout">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+          <polyline points="16 17 21 12 16 7"></polyline>
+          <line x1="21" y1="12" x2="9" y2="12"></line>
+        </svg>
+        Cerrar Sesión
+      </button>
+    </div>
+  </header>
+
+  <!-- Formulario Modal -->
+  @if (mostrarFormulario) {
+    <div class="modal-overlay" (click)="toggleFormulario()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h2>{{ modoEdicion ? 'Editar Noticia' : 'Crear Nueva Noticia' }}</h2>
+          <button class="btn-close" (click)="toggleFormulario()">×</button>
+        </div>
+        
+        <form class="form-noticia" (ngSubmit)="crearNoticia()">
+          <div class="form-group">
+            <label for="titulo">Título *</label>
+            <input 
+              type="text" 
+              id="titulo" 
+              [(ngModel)]="nuevaNoticia.titulo" 
+              name="titulo"
+              placeholder="Ingresa el título de la noticia"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="descripcion">Descripción *</label>
+            <textarea 
+              id="descripcion" 
+              [(ngModel)]="nuevaNoticia.descripcion" 
+              name="descripcion"
+              rows="5"
+              placeholder="Escribe la descripción completa de la noticia"
+              required
+            ></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="fecha">Fecha de Publicación</label>
+            <input 
+              type="date" 
+              id="fecha" 
+              [(ngModel)]="nuevaNoticia.fecha_publicacion" 
+              name="fecha"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="imagen">Imagen *</label>
+            <input 
+              type="file" 
+              id="imagen" 
+              (change)="onFileSelected($event)"
+              accept="image/*"
+              required
+            />
+            <small>Selecciona una imagen para la noticia</small>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-cancelar" (click)="toggleFormulario()">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-guardar">
+              {{ modoEdicion ? 'Actualizar Noticia' : 'Publicar Noticia' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  }
+
+  <!-- Grid de Noticias -->
+  <div class="noticias-grid">
+    @for (noticia of noticias; track noticia.id) {
+      <article class="noticia-card">
+        <div class="noticia-imagen">
+          <img [src]="'data:image/jpeg;base64,' + noticia.imagen" [alt]="noticia.titulo" />
+          <span class="badge-estado" [class.activo]="noticia.activo">
+            {{ noticia.activo ? 'Publicado' : 'Borrador' }}
+          </span>
+        </div>
+        <div class="noticia-content">
+          <h3 class="noticia-titulo">{{ noticia.titulo }}</h3>
+          <p class="noticia-descripcion">{{ noticia.descripcion }}</p>
+          <div class="noticia-footer">
+            <div class="noticia-meta">
+              <span class="fecha">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                {{ noticia.fecha_publicacion | date:'dd/MM/yyyy' }}
+              </span>
+            </div>
+            <div class="noticia-acciones">
+              <button (click)="abrirFormularioEdicion(noticia)" class="btn-editar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                  <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                </svg>
+                Editar
+              </button>
+              <button (click)="eliminarNoticia(noticia.id!)" class="btn-eliminar">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                </svg>
+                Eliminar
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    } @empty {
+      <div class="empty-state">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+          <polyline points="14 2 14 8 20 8"></polyline>
+          <line x1="16" y1="13" x2="8" y2="13"></line>
+          <line x1="16" y1="17" x2="8" y2="17"></line>
+          <polyline points="10 9 9 9 8 9"></polyline>
+        </svg>
+        <h3>No hay noticias publicadas</h3>
+        <p>Comienza creando tu primera noticia</p>
+        <button (click)="toggleFormulario()" class="btn-crear-empty">
+          Crear Primera Noticia
+        </button>
+      </div>
+    }
+  </div>
+</div>

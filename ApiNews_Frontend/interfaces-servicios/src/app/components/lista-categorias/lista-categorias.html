@@ -1,0 +1,30 @@
+<div class="container">
+  <h1>Lista de Categorías</h1>
+  
+  <div class="categorias-grid">
+    @for (categoria of categorias; track categoria.id) {
+      <div class="categoria-card">
+        <h3>{{ categoria.nombre }}</h3>
+        <p class="descripcion">{{ categoria.descripcion }}</p>
+        <div class="info">
+          <span class="badge" [class.activo]="categoria.activo" [class.inactivo]="!categoria.activo">
+            {{ categoria.activo ? 'Activo' : 'Inactivo' }}
+          </span>
+          <p class="meta">Creado por: {{ categoria.UserAlta }}</p>
+          <p class="meta">ID: {{ categoria.id }}</p>
+        </div>
+        <button (click)="eliminarCategoria(categoria.id!)" class="btn-eliminar">
+          Eliminar
+        </button>
+      </div>
+    } @empty {
+      <div class="empty-state">
+        <p>No hay categorías disponibles.</p>
+      </div>
+    }
+  </div>
+  
+  <button (click)="crearNuevaCategoria()" class="btn-crear">
+    + Crear Nueva Categoría
+  </button>
+</div>
